@@ -59,9 +59,9 @@ body {
     align-items: center;
     justify-content: center;
     z-index: 1;
-    transition: 1s;
     opacity: 0;
     visibility: hidden;
+    transition: 1s;
     transform: translateY(50%);
 }
 
@@ -397,31 +397,122 @@ body {
     padding-top: 8px;
 }
 
-.favorite {
-    font-size: 3rem;
-    cursor: pointer;
+.sleep-wrapper{
+    position:relative;
+    align-items:center;
 }
 
-.favorite:hover {
+.sleep-toggle{
+    border:none;
+    background:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.8rem;
+    cursor:pointer;
+    color: #3a2222;
+}
+
+/* mặc định */
+.regular-btn{
+    display:flex;
+}
+
+.solid-btn{
+    display:none;
+}
+
+/* bật hẹn giờ */
+.sleep-active .regular-btn{
+    display:none;
+}
+
+.sleep-active .solid-btn{
+    display:flex;
+}
+
+.sleep-menu{
+    position:absolute;
+    top:37px;
+    right:0;
+    width:170px;
+    background:#202020;
+    border-radius:16px;
+    padding:8px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    z-index:99999;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+    /* animation */
+    opacity:0;
+    visibility:hidden;
+
+    /* bắt đầu từ icon */
+    transform:
+        translate(-20px, -10px)
+        scale(.75);
+
+    /* điểm neo animation */
+    transform-origin:top right;
+
+    transition:
+        opacity .90s cubic-bezier(.22,1,.36,1),
+        transform .90s cubic-bezier(.22,1,.36,1),
+        visibility .90s;
+}
+
+.sleep-menu.show{
+    opacity:1;
+    visibility:visible;
+
+    /* trượt xuống trái */
+    transform:
+        translate(0, 0)
+        scale(1);
+}
+
+.sleep-option{
+    border:none;
+    background:none;
+    color:#f5f5f5;
+    padding:13px 14px;
+    border-radius:12px;
+    text-align:left;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:500;
+    transition:
+        background .30s ease,
+        transform .30s ease,
+        color .30s ease;
+}
+
+.sleep-option:hover{
+    background:rgba(255,255,255,.08);
+}
+
+.sleep-option:active{
+    transform:scale(.98);
+}
+
+.sleep-option.cancel{
+    color:#ff6b6b;
+}
+
+.sleep-option.cancel:hover{
+    background:rgba(255,107,107,.1);
+    color:#ff8787;
+}
+
+.sleep-option.selected{
+    background:rgba(29,185,84,.15);
+    background: linear-gradient(to bottom, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.15) 100%), radial-gradient(at top center, rgba(19, 17, 17, 0.4) 0%, rgba(39, 39, 39, 0.4) 120%) #57515175;
+}
+
+.sleep-toggle:hover {
     opacity: 0.8;
-}
-
-.heart-icon-red {
-    display: none;
-    cursor: pointer;
-}
-
-.heart-icon-red:hover {
-    opacity: 0.8;
-}
-
-.favorite.active .heart-icon {
-    display: none;
-}
-
-.favorite.active .heart-icon-red {
-    display: block;
-    color: rgb(181, 16, 16);
 }
 
 /* CD - Song - Singer */

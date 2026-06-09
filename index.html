@@ -40,10 +40,33 @@
 
                 <span class="title"> Now playing: </span>
 
-                <span class="favorite">
-                    <i class="fa-regular fa-heart heart-icon"></i>
-                    <i class="fa-solid fa-heart heart-icon-red"></i>
-                </span>
+                <div class="sleep-wrapper">
+                    <button class="sleep-toggle regular-btn">
+                        <i class="fa-regular fa-clock"></i>
+                    </button>
+
+                    <button class="sleep-toggle solid-btn">
+                        <i class="fa-solid fa-clock"></i>
+                    </button>
+
+                    <div class="sleep-menu">
+                        <button class="sleep-option" data-time="30">
+                            30 phút
+                        </button>
+
+                        <button class="sleep-option" data-time="60">
+                            1 giờ
+                        </button>
+
+                        <button class="sleep-option" data-time="120">
+                            2 giờ
+                        </button>
+
+                        <button class="sleep-option cancel" data-time="0">
+                            Tắt hẹn giờ
+                        </button>
+                    </div>
+                </div>
             </header>
 
             <!-- Music Card -->
@@ -113,7 +136,7 @@
 
                     <div class="playlist__search-bar">
                         <i class="fa-solid fa-magnifying-glass"></i>
-                        <input type="text" id="playlistSearch" placeholder="Tìm bài hát, ca sĩ...">
+                        <input type="text" id="playlistSearch" placeholder="Tìm kiếm...">
                     </div>
 
                     <div class="scroll-to-bottom" title="Cuộn xuống cuối">

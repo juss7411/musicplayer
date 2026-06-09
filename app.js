@@ -14,17 +14,17 @@ const btnPlay = $(".btn__play");
 const btnPrev = $(".btn__prev");
 const btnNext = $(".btn__next");
 const btnRandom = $(".btn__shuffle");
+const btnRepeat = $(".btn__repeat");
 const btnList = $(".list-icon");
 const btnClose = $(".playlist__icon-close");
-const heartIcon = $(".favorite");
 const songCurrentTime = $(".progress-time__current");
 const songDuration = $(".progress-time__duration");
 const volumeBar = $(".volume-bar");
 const volumeValue = $(".volume-bar__value");
+const volumeBtn = $(".volume");
 const volumeHigh = $(".volume--high");
 const volumeLow = $(".volume--low");
 const volumeMute = $(".volume--mute");
-const volumeBtn = $(".volume");
 
 const songPlayedList = new Set();
 
@@ -195,12 +195,6 @@ const app = {
             singer: "Double2T",
             path: "./assets/music/Thanh Âm Miền Núi - Double2T - Team B Ray - Rap Việt 2023.mp3",
             image: "./assets/img/d2t.jpg",
-        },
-        {
-            name: "Trầu Văn Trap",
-            singer: "Lãng",
-            path: "./assets/music/Trầu Văn Trap.mp3",
-            image: "./assets/img/trauvantrap.jpg",
         },
         {
             name: "For A Better Day",
@@ -563,12 +557,6 @@ const app = {
             image: "./assets/img/ifyou.jpg",
         },
         {
-            name: "디오 괜찮아도 괜찮아 (That's okay)",
-            singer: "D.O.",
-            path: "./assets/music/D.O. 디오 괜찮아도 괜찮아 (That's okay).mp3",
-            image: "./assets/img/thatokay.jpg",
-        },
-        {
             name: "Đánh Mất Em (丢了你)",
             singer: "Tỉnh Lung (井胧)",
             path: "./assets/music/Đánh Mất Em - Tỉnh Lung - 丢了你 - 井胧.mp3",
@@ -671,28 +659,10 @@ const app = {
             image: "./assets/img/barandmelody.jpg",
         },
         {
-            name: "Ai",
-            singer: "DSK",
-            path: "./assets/music/Ai - DSK.mp3",
-            image: "./assets/img/DSK.jpg",
-        },
-        {
-            name: "Biết rõ vẫn khó đi",
-            singer: "DSK",
-            path: "./assets/music/Biết rõ vẫn khó đi - DSK [VRG].mp3",
-            image: "./assets/img/bietrokhovandi.jpg",
-        },
-        {
             name: "Ngày tàn",
             singer: "DSK",
             path: "./assets/music/DSK - NGÀY TÀN ( LIVE AT KONG 13-11-2017 ).mp3",
             image: "./assets/img/ngaytan.jpg",
-        },
-        {
-            name: "FAN CỦA TAO",
-            singer: "DSK",
-            path: "./assets/music/FAN CỦA TAO - DSK [Video Lyric].mp3",
-            image: "./assets/img/fancuatao.jpg",
         },
         {
             name: "Hà Nội Của Bố",
@@ -881,22 +851,10 @@ const app = {
             image: "./assets/img/carpetman.jpg",
         },
         {
-            name: "What Does It Mean To You",
-            singer: "Carpetman",
-            path: "./assets/music/Carpetman - What Does It Mean To You.mp3",
-            image: "./assets/img/carpetman.jpg",
-        },
-        {
             name: "You Will Never Know It",
             singer: "Carpetman",
             path: "./assets/music/Carpetman - You Will Never Know It.mp3",
             image: "./assets/img/carpetman.jpg",
-        },
-        {
-            name: "Upgrade",
-            singer: "Steve Medea",
-            path: "./assets/music/Steve Medea - Upgrade.mp3",
-            image: "./assets/img/upgrade.jpg",
         },
         {
             name: "Thịnh Vượng Việt Nam Sáng Ngời (A80)",
@@ -1023,12 +981,6 @@ const app = {
             singer: "Boney M. x Pitbull",
             path: "./assets/music/Boney M. x Pitbull - Rasputin's Hotel Room Service.mp3",
             image: "./assets/img/rasputin.png",
-        },
-        {
-            name: "THIÊN NGỰ NGUYÊN",
-            singer: "T9 - prod. NGÔ HẠO [Địa Ngục Trần Gian x Anh Vui REMAKE - Phạm Kỳ]",
-            path: "./assets/music/T9 - THIÊN NGỰ NGUYÊN - prod. NGÔ HẠO [Địa Ngục Trần Gian x Anh Vui REMAKE - Phạm Kỳ].mp3",
-            image: "./assets/img/thienngunguyen.jpg",
         },
         {
             name: "Con kể Ba nghe",
@@ -1354,15 +1306,585 @@ const app = {
             path: "./assets/music/hoá ra….mp3",
             image: "./assets/img/hoara.png",
         },
+        {
+            name: "ĐÔI BỜ",
+            singer: "TUẤN NGỌC, HÀ ANH TUẤN, LÊ HIẾU & VŨ.",
+            path: "./assets/music/[STORII CONCERT 02 - NGƯỜI GIỮ MÙA XUÂN] ĐÔI BỜ - TUẤN NGỌC, HÀ ANH TUẤN, LÊ HIẾU & VŨ. - YouTube.mp3",
+            image: "./assets/img/doibohat.jpg",
+        },
+        {
+            name: "Ấn Nút Nhớ... Thả Giấc Mơ",
+            singer: "Sơn Tùng MTP",
+            path: "./assets/music/Ấn Nút Nhớ... Thả Giấc Mơ.mp3",
+            image: "./assets/img/sontungmptannutnho.jpg",
+        },
+        {
+            name: "Anh Đánh Rơi Người Yêu Này",
+            singer: "Andiez x Amee",
+            path: "./assets/music/Anh Đánh Rơi Người Yêu Này  Andiez, Amee.mp3",
+            image: "./assets/img/anhdanhroinynay.jpg",
+        },
+        {
+            name: "binh yên",
+            singer: "Vu. ft. Binz",
+            path: "./assets/music/binh yên - Vu. ft. Binz.mp3",
+            image: "./assets/img/binhyenvu.jpg",
+        },
+        {
+            name: "BỐN CHỮ LẮM",
+            singer: "TRÚC NHÂN x TRƯƠNG THẢO NHI",
+            path: "./assets/music/BỐN CHỮ LẮM - TRÚC NHÂN - TRƯƠNG THẢO NHI.mp3",
+            image: "./assets/img/bonchulam.jpg",
+        },
+        {
+            name: "CẢM ƠN VÀ XIN LỖI",
+            singer: "HÀ ANH TUẤN FT TRẦN DUY KHANG",
+            path: "./assets/music/CẢM ƠN VÀ XIN LỖI - HÀ ANH TUẤN FT TRẦN DUY KHANG.mp3",
+            image: "./assets/img/camonvaxinloi.jpg",
+        },
+        {
+            name: "Em Không Hiểu",
+            singer: "Changg (ft Minh Huy)",
+            path: "./assets/music/Changg - Em Không Hiểu (ft Minh Huy).mp3",
+            image: "./assets/img/emkhonghieu.jpg",
+        },
+        {
+            name: "CÓ AI THƯƠNG EM NHƯ ANH (#CATENA)",
+            singer: "Tóc Tiên ft.Touliver",
+            path: "./assets/music/CÓ AI THƯƠNG EM NHƯ ANH.mp3",
+            image: "./assets/img/catena.jpg",
+        },
+        {
+            name: "CÒN GÌ ĐẸP HƠN",
+            singer: "HÀ ANH TUẤN Ft NGUYỄN HÙNG",
+            path: "./assets/music/CÒN GÌ ĐẸP HƠN I HÀ ANH TUẤN Ft NGUYỄN HÙNG.mp3",
+            image: "./assets/img/congidepjhonhat.jpg",
+        },
+        {
+            name: "Đến Giờ Cơm",
+            singer: "Ái Phương",
+            path: "./assets/music/Đến Giờ Cơm - Ái Phương.mp3",
+            image: "./assets/img/dengiocomaiphuong.jpg",
+        },
+        {
+            name: "Gác lại âu lo",
+            singer: "Da LAB ft. Miu Lê",
+            path: "./assets/music/Gác lại âu lo - Da LAB ft. Miu Lê.mp3",
+            image: "./assets/img/gaclaiaulo.jpg",
+        },
+        {
+            name: "LẠ LÙNG",
+            singer: "HÀ ANH TUẤN Ft VŨ.",
+            path: "./assets/music/LẠ LÙNG I HÀ ANH TUẤN Ft VŨ..mp3",
+            image: "./assets/img/lalungvuhhat.jpg",
+        },
+        {
+            name: "LẶNG",
+            singer: "RHYMASTIC",
+            path: "./assets/music/LẶNG - ANH TÀI RHYMASTIC.mp3",
+            image: "./assets/img/langrhym.jpg",
+        },
+        {
+            name: "Mascara",
+            singer: "Chillies x BLAZE",
+            path: "./assets/music/Mascara - Chillies x BLAZE.mp3",
+            image: "./assets/img/mascarachil.jpg",
+        },
+        {
+            name: "MẮT BÃO (OST Tiểu Đội 1978)",
+            singer: "Tọi x Long Nón Lá x Phương Nghiêm",
+            path: "./assets/music/MẮT BÃO (OST Tiểu Đội 1978) - Tọi x Long Nón Lá x Phương Nghiêm.mp3",
+            image: "./assets/img/matbao.jpg",
+        },
+        {
+            name: "Mơ",
+            singer: "Vũ Cát Tường",
+            path: "./assets/music/Mơ - Vũ Cát Tường.mp3",
+            image: "./assets/img/movct.jpg",
+        },
+        {
+            name: "nàng thơ.. trời giấu trời mang đi",
+            singer: "AMEE & Hoàng Dũng",
+            path: "./assets/music/nàng thơ.. trời giấu trời mang đi - AMEE & Hoàng Dũng.mp3",
+            image: "./assets/img/nangthotroigiau.jpg",
+        },
+        {
+            name: "Cho Tôi Đi Theo",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Cho Tôi Đi Theo.mp3",
+            image: "./assets/img/chotoiditheo.jpg",
+        },
+        {
+            name: "để quên",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - để quên.mp3",
+            image: "./assets/img/dequenngot.jpg",
+        },
+        {
+            name: "Em dạo này",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Em dạo này.mp3",
+            image: "./assets/img/emdaonay.jpg",
+        },
+        {
+            name: "Em Trang Trí",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Em Trang Trí.mp3",
+            image: "./assets/img/emtrangtri.jpg",
+        },
+        {
+            name: "Không Làm Gì",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Không Làm Gì.mp3",
+            image: "./assets/img/khonglamgi.png",
+        },
+        {
+            name: "Nước Mắt Em Lau Bằng Tình Yêu Mới",
+            singer: "Tóc tiên x Dalab",
+            path: "./assets/music/Nước Mắt Em Lau Bằng Tình Yêu Mới.mp3",
+            image: "./assets/img/nuomatemlau.jpg",
+        },
+        {
+            name: "Phonecert (폰서트)",
+            singer: "10CM (십센치) x Hoàng Dũng",
+            path: "./assets/music/Phonecert (폰서트) - 10CM (십센치) x Hoàng Dũng.mp3",
+            image: "./assets/img/artworkaaaa.jpg",
+        },
+        {
+            name: "THẰNG ĐIÊN",
+            singer: "JUSTATEE x PHƯƠNG LY",
+            path: "./assets/music/THẰNG ĐIÊN - JUSTATEE x PHƯƠNG LY.mp3",
+            image: "./assets/img/thangdien.jpg",
+        },
+        {
+            name: "Thức Giấc",
+            singer: "Dalab",
+            path: "./assets/music/Thức Giấc.mp3",
+            image: "./assets/img/thucgiacdalab.jpg",
+        },
+        {
+            name: "Thương Nhiều Hơn Nói",
+            singer: "Nhóm Nhạc ... (Đạt G, B Ray, Masew)",
+            path: "./assets/music/Thương Nhiều Hơn Nói - Nhóm Nhạc ... (Đạt G, B Ray, Masew).mp3",
+            image: "./assets/img/thuongnhieuhonnoi.jpg",
+        },
+        {
+            name: "FORGET ABOUT HER",
+            singer: "TOULIVER X JUSTATEE",
+            path: "./assets/music/TOULIVER X JUSTATEE - FORGET ABOUT HER.mp3",
+            image: "./assets/img/forrgetabouhet.jpg",
+        },
+        {
+            name: "trời giấu trời mang đi",
+            singer: "amee",
+            path: "./assets/music/trời giấu trời mang đi.mp3",
+            image: "./assets/img/toigiautroimnangdi.jpg",
+        },
+        {
+            name: "tu thich thich thanh thuong thuong",
+            singer: "AMEE & Hoàng Dũng",
+            path: "./assets/music/tu thich thich thanh thuong thuong - AMEE & Hoàng Dũng.mp3",
+            image: "./assets/img/tuthichthich.jpg",
+        },
+        {
+            name: "Dành Hết Xuân Thì Để Chờ Nhau",
+            singer: "Vũ. ft. Hà Anh Tuấn",
+            path: "./assets/music/Vũ. ft. Hà Anh Tuấn - Dành Hết Xuân Thì Để Chờ Nhau.mp3",
+            image: "./assets/img/danhhetxuanthi.jpg",
+        },
+        {
+            name: "Vùng Ký Ức",
+            singer: "Chillies",
+            path: "./assets/music/Vùng Ký Ức - Chillies.mp3",
+            image: "./assets/img/vungkyuc.jpg",
+        },
+        {
+            name: "Xin Lỗi",
+            singer: "Thắng",
+            path: "./assets/music/Xin Lỗi.mp3",
+            image: "./assets/img/xinloithang.jpg",
+        },
+        {
+            name: "#AiChoAi",
+            singer: "FloD ft. M! (Giang Nguyen)",
+            path: "./assets/music/AiChoAi - FloD ft. M (Giang Nguyen).mp3",
+            image: "./assets/img/aichoai.jpg",
+        },
+        {
+            name: "Bài Ca Tình Yêu",
+            singer: "Đinh Mạnh Ninh",
+            path: "./assets/music/Bài Ca Tình Yêu - Đinh Mạnh Ninh.mp3",
+            image: "./assets/img/dinhmanhninh.jpg",
+        },
+        {
+            name: "Buồn Thì Cứ Khóc Đi",
+            singer: "Lynk Lee",
+            path: "./assets/music/Buồn Thì Cứ Khóc Đi - Lynk Lee.mp3",
+            image: "./assets/img/buonthicukhocdi.jpg",
+        },
+        {
+            name: "Cho Em",
+            singer: "Thùy Chi ft. Wanbi Tuấn Anh",
+            path: "./assets/music/Cho Em - Thùy Chi ft. Wanbi Tuấn Anh.mp3",
+            image: "./assets/img/thuychi.jpg",
+        },
+        {
+            name: "Chênh Vênh",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/[LIVE IN CHURCH] Chênh Vênh - Lê Cát Trọng Lý.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Chưa Bao Giờ",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Chưa Bao Giờ - Hà Anh Tuấn.mp3",
+            image: "./assets/img/hat2.jpg",
+        },
+        {
+            name: "Chuyện",
+            singer: "Thùy Chi",
+            path: "./assets/music/Chuyện - Thùy Chi.mp3",
+            image: "./assets/img/thuychi.jpg",
+        },
+        {
+            name: "CHUYỆN ĐỜI",
+            singer: "JGKiD",
+            path: "./assets/music/CHUYỆN ĐỜI - JGKiD.mp3",
+            image: "./assets/img/chueyndoi.jpg",
+        },
+        {
+            name: "Có Chàng Trai Viết Lên Cây",
+            singer: "Phan Mạnh Quỳnh",
+            path: "./assets/music/Có Chàng Trai Viết Lên Cây - Phan Mạnh Quỳnh.mp3",
+            image: "./assets/img/cochangtriavieaia.jpg",
+        },
+        {
+            name: "Con Đường Hạnh Phúc",
+            singer: "Thùy Chi",
+            path: "./assets/music/Con Đường Hạnh Phúc - Thùy Chi.mp3",
+            image: "./assets/img/thuychi.jpg",
+        },
+        {
+            name: "ĐAU ĐỂ TRƯỞNG THÀNH",
+            singer: "ONLYC",
+            path: "./assets/music/ĐAU ĐỂ TRƯỞNG THÀNH - ONLYC.mp3",
+            image: "./assets/img/daudetruongthanh.jpg",
+        },
+        {
+            name: "Dấu phố em qua",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Dấu phố em qua - Hà Anh Tuấn.mp3",
+            image: "./assets/img/dauphoemqua.jpg",
+        },
+        {
+            name: "Mơ",
+            singer: "Đen",
+            path: "./assets/music/Đen - Mơ.mp3",
+            image: "./assets/img/moden.jpg",
+        },
+        {
+            name: "Ta Cứ Đi Cùng Nhau",
+            singer: "Đen",
+            path: "./assets/music/Đen - Ta Cứ Đi Cùng Nhau.mp3",
+            image: "./assets/img/tacudicungnhau.jpg",
+        },
+        {
+            name: "Mashup Rapcoustic 4",
+            singer: "Đen x Kimmese x Lynk Lee",
+            path: "./assets/music/Đen x Kimmese x Lynk Lee - Mashup Rapcoustic 4.mp3",
+            image: "./assets/img/rapcoustic4.jpg",
+        },
+        {
+            name: "Mashup Rapcoustic 5",
+            singer: "Đen x Kimmese x Lynk Lee",
+            path: "./assets/music/Đen x Kimmese x Lynk Lee - Mashup Rapcoustic 5.mp3",
+            image: "./assets/img/rapcoustic5.jpg",
+        },
+        {
+            name: "Đi Qua Hoa Cúc",
+            singer: "TeA ft. VoVanDuc",
+            path: "./assets/music/Đi Qua Hoa Cúc - TeA ft. VoVanDuc.mp3",
+            image: "./assets/img/diquahoacuc.jpg",
+        },
+        {
+            name: "Đi Qua Mùa Hạ",
+            singer: "Thái Đinh",
+            path: "./assets/music/Đi Qua Mùa Hạ - Thái Đinh.mp3",
+            image: "./assets/img/diquamuaha.jpg",
+        },
+        {
+            name: "Dù Có Cách Xa",
+            singer: "Đinh Mạnh Ninh",
+            path: "./assets/music/Dù Có Cách Xa.mp3",
+            image: "./assets/img/dinhmanhninh.jpg",
+        },
+        {
+            name: "GHÉ QUA",
+            singer: "Dick x PC x Tofu",
+            path: "./assets/music/GHÉ QUA - OFFICIAL MV - Dick x PC x Tofu.mp3",
+            image: "./assets/img/gheuqa.jpg",
+        },
+        {
+            name: "Giấc Mơ Chỉ Là Giấc Mơ",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Giấc Mơ Chỉ Là Giấc Mơ - Hà Anh Tuấn.mp3",
+            image: "./assets/img/giacmochilagiacmo.jpg",
+        },
+        {
+            name: "Em À",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Hà Anh Tuấn - Em À.mp3",
+            image: "./assets/img/ema.jpg",
+        },
+        {
+            name: "Hát cho đời và hát cho em",
+            singer: "Thơm, Đen, Long, Thỏ",
+            path: "./assets/music/Hát cho đời và hát cho em - Thơm, Đen, Long, Thỏ.mp3",
+            image: "./assets/img/hatchodoihatchoem.jpg",
+        },
+        {
+            name: "CHIỀU HÔM ẤY",
+            singer: "JayKii",
+            path: "./assets/music/JayKii - CHIỀU HÔM ẤY.mp3",
+            image: "./assets/img/chieuhomay.png",
+        },
+        {
+            name: "Ta Và Nàng",
+            singer: "JGKiD ft ĐEN",
+            path: "./assets/music/JGKiD ft ĐEN - Ta Và Nàng.mp3",
+            image: "./assets/img/tavanang.jpg",
+        },
+        {
+            name: "Bâng Khuâng",
+            singer: "JustaTee",
+            path: "./assets/music/JustaTee - Bâng Khuâng.mp3",
+            image: "./assets/img/bangkhuang.jpg",
+        },
+        {
+            name: "crying over you",
+            singer: "JUSTATEE, BINZ",
+            path: "./assets/music/JUSTATEE, BINZ - crying over you.mp3",
+            image: "./assets/img/cryingoveryou.jpg",
+        },
+        {
+            name: "Khúc Hát Chim Trời",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Khúc Hát Chim Trời - Hà Anh Tuấn.mp3",
+            image: "./assets/img/khuchatchimtori.jpg",
+        },
+        {
+            name: "Mân Côi",
+            singer: "Linh Cáo",
+            path: "./assets/music/Linh Cáo - Mân Côi.mp3",
+            image: "./assets/img/mancoi.jpg",
+        },
+        {
+            name: "LỜI NÓI DỐI CHÂN THẬT",
+            singer: "JustaTee x Kimmese x Touliver",
+            path: "./assets/music/LỜI NÓI DỐI CHÂN THẬT - JustaTee x Kimmese x Touliver.mp3",
+            image: "./assets/img/loinoidoichanthat.jpg",
+        },
+        {
+            name: "Một Ngày Của Bố",
+            singer: "JokeD x BlackT x LilShadow x DLBlack",
+            path: "./assets/music/Một Ngày Của Bố - JokeD x BlackT x LilShadow x DLBlack.mp3",
+            image: "./assets/img/motngaycuabo.jpg",
+        },
+        {
+            name: "Mưa",
+            singer: "Thùy Chi x M4U Band",
+            path: "./assets/music/Mưa - Thùy Chi - M4U Band.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Mưa Rơi Lặng Thầm",
+            singer: "M4U",
+            path: "./assets/music/Mưa Rơi Lặng Thầm.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Mưa Trên Phố Bay Xa",
+            singer: "Thùy Chi ft. M4U",
+            path: "./assets/music/Mưa Trên Phố Bay Xa - Thùy Chi ft. M4U.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "REAL LOVE",
+            singer: "MỸ ANH x KHẮC HƯNG",
+            path: "./assets/music/MỸ ANH x KHẮC HƯNG - REAL LOVE.mp3",
+            image: "./assets/img/reallopce.jpg",
+        },
+        {
+            name: "HẸN ƯỚC TỪ HƯ VÔ",
+            singer: "MỸ TÂM",
+            path: "./assets/music/MỸ TÂM - HẸN ƯỚC TỪ HƯ VÔ.mp3",
+            image: "./assets/img/henuoctuhuvo.jpg",
+        },
+        {
+            name: "Cho",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Cho.mp3",
+            image: "./assets/img/chongot.jpg",
+        },
+        {
+            name: "Đốt",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Đốt.mp3",
+            image: "./assets/img/dotngot.jpg",
+        },
+        {
+            name: "Mấy Khi",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - Mấy Khi.mp3",
+            image: "./assets/img/maykhingot.jpg",
+        },
+        {
+            name: "NỨT (đôi chân đôi tay đôi mắt trái tim)",
+            singer: "Ngọt",
+            path: "./assets/music/Ngọt - NỨT (đôi chân đôi tay đôi mắt trái tim).mp3",
+            image: "./assets/img/nutngot.jpg",
+        },
+        {
+            name: "Người Tình Mùa Đông",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Người Tình Mùa Đông - Hà Anh Tuấn.mp3",
+            image: "./assets/img/nguoitinhmuadong.jpg",
+        },
+        {
+            name: "Như ngày xưa em đến",
+            singer: "M4U",
+            path: "./assets/music/Như ngày xưa em đến -M4U.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Nước Ngoài",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Nước Ngoài - Hà Anh Tuấn.mp3",
+            image: "./assets/img/nuocngoaihat.jpg",
+        },
+        {
+            name: "Phía Cuối Con Đường",
+            singer: "Thùy Chi ft. M4U",
+            path: "./assets/music/Phía Cuối Con Đường - Thùy Chi ft. M4U.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Phố Không Em",
+            singer: "Thái Đinh",
+            path: "./assets/music/Phố Không Em - Thái Đinh.mp3",
+            image: "./assets/img/phokhongem.jpg",
+        },
+        {
+            name: "Phố Mùa Đông",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Phố Mùa Đông - Hà Anh Tuấn.mp3",
+            image: "./assets/img/phuimuadong.jpg",
+        },
+        {
+            name: "Quỳnh Hương",
+            singer: "JGKiD, Đen",
+            path: "./assets/music/Quỳnh Hương - JGKiD, Đen.mp3",
+            image: "./assets/img/quynhhuoing.jpg",
+        },
+        {
+            name: "Sao Cha Không",
+            singer: "Phan Mạnh Quỳnh",
+            path: "./assets/music/Sao Cha Không.mp3",
+            image: "./assets/img/saochakhong.png",
+        },
+        {
+            name: "Sau Lời Từ Khước",
+            singer: "Phan Mạnh Quỳnh",
+            path: "./assets/music/Sau Lời Từ Khước - Phan Mạnh Quỳnh.mp3",
+            image: "./assets/img/sauloitukhuowcs.jpg",
+        },
+        {
+            name: "Sunshine Alone",
+            singer: "Binz Ft Rhymastic",
+            path: "./assets/music/Sunshine Alone - Binz Ft Rhymastic.mp3",
+            image: "./assets/img/sunshinealione.jpg",
+        },
+        {
+            name: "Tan Biến",
+            singer: "M4U ft Nguyễn Hải Phong",
+            path: "./assets/music/Tan Biến M4U ft Nguyễn Hải Phong.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Thành Phố Sương",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Thành Phố Sương - Hà Anh Tuấn.mp3",
+            image: "./assets/img/thanhphosuong.jpg",
+        },
+        {
+            name: "Tình Thôi Xót Xa",
+            singer: "Hà Anh Tuấn",
+            path: "./assets/music/Tình Thôi Xót Xa - Hà Anh Tuấn.mp3",
+            image: "./assets/img/hat1.jpg",
+        },
+        {
+            name: "Từ đó",
+            singer: "Phan Mạnh Quỳnh",
+            path: "./assets/music/Từ đó - Phan Mạnh Quỳnh.mp3",
+            image: "./assets/img/tudo.jpg",
+        },
+        {
+            name: "Phút Ban Đầu",
+            singer: "Vũ.",
+            path: "./assets/music/Vũ. - Phút Ban Đầu.mp3",
+            image: "./assets/img/phutbandau.jpg",
+        },
+        {
+            name: "Xe Đạp",
+            singer: "Thùy Chi ft. M4U",
+            path: "./assets/music/Xe Đạp - Thùy Chi ft. M4U - The Pink Team.mp3",
+            image: "./assets/img/m4u.jpg",
+        },
+        {
+            name: "Trời Ơi",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Trời Ơi.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Thương",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Thương.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Tám Chữ Có",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Tám Chữ Có.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Nhiều Người Ôm Giấc Mơ",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Nhiều Người Ôm Giấc Mơ.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Giấc Mộng Lớn",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Giấc Mộng Lớn.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
+        {
+            name: "Đôi Bờ",
+            singer: "Lê Cát Trọng Lý",
+            path: "./assets/music/Lê Cát Trọng Lý - Đôi Bờ.mp3",
+            image: "./assets/img/lecattrongly.jpg",
+        },
         // {
         //     name: "",
         //     singer: "",
         //     path: "./assets/music/.mp3",
         //     image: "./assets/img/.jpg",
         // },
-    ],
+       ],
 
-    render() {
+     render() {
         const htmls = this.songs.map((song, index) => {
             return `
             <li class="playlist__item" data-index="${index}">
@@ -1473,77 +1995,133 @@ const app = {
         this.activeSong();
     },
 
-handleEvents() {
-    const _this = this;
+    handleEvents() {
+        const _this = this;
 
-    // Quay CD
-    const cdAnimate = cdImg.animate([{ transform: "rotate(360deg)" }], {
-        duration: 10000,
-        iterations: Infinity,
-    });
-    cdAnimate.pause();
+        // Xử lý quay cd
+        const cdAnimate = cdImg.animate([{ transform: "rotate(360deg)" }], {
+            duration: 10000,
+            iterations: Infinity,
+        });
 
-    // Play / Pause
-    btnPlay.onclick = () => {
-        _this.isPlaying ? audio.pause() : audio.play();
-    };
-
-    audio.onplay = () => {
-        _this.isPlaying = true;
-        btnPlay.classList.add("playing");
-        cdAnimate.play();
-    };
-
-    audio.onpause = () => {
-        _this.isPlaying = false;
-        btnPlay.classList.remove("playing");
         cdAnimate.pause();
-    };
 
-    // Progress + thời gian
-    audio.ontimeupdate = () => {
-        if (audio.duration) {
-            const percent = (audio.currentTime / audio.duration) * 100;
-            progressValue.style.width = percent + "%";
-            songCurrentTime.textContent = _this.timeFormat(audio.currentTime);
-        }
-    };
-
-    // Tua nhạc
-    let isHolding = false;
-    progressBar.onmousedown = (e) => {
-        isHolding = true;
-        audio.currentTime = (e.offsetX / progressBar.offsetWidth) * audio.duration;
-    };
-    progressBar.onmousemove = (e) => {
-        if (isHolding) {
-            audio.currentTime = (e.offsetX / progressBar.offsetWidth) * audio.duration;
-        }
-    };
-    window.onmouseup = () => isHolding = false;
-
-    // Next / Prev
-    btnNext.onclick = () => { _this.isRandom ? _this.randomSong() : _this.nextSong(); audio.play(); };
-    btnPrev.onclick = () => { _this.isRandom ? _this.randomSong() : _this.prevSong(); audio.play(); };
-
-    // Playlist
-    btnList.onclick = () => {
-        playlist.classList.add("openList");
-        setTimeout(() => _this.activeSong(), 500);
-    };
-    btnClose.onclick = () => playlist.classList.remove("openList");
-
-    playlistList.onclick = (e) => {
-        const song = e.target.closest(".playlist__item:not(.active)");
-        if (song) {
-            _this.currentIndex = Number(song.dataset.index);
-            _this.loadCurrentSong();
+        // Play + Pause
+        btnPlay.onclick = function () {
+            if (_this.isPlaying) {
+                audio.pause();
+            } else {
+                audio.play();
+            }
             _this.activeSong();
-            audio.play();
-        }
-    };
+        };
 
-    heartIcon.onclick = () => heartIcon.classList.toggle("active");
+        // Lắng nghe khi nhạc được chạy
+        audio.onplay = function () {
+            _this.isPlaying = true;
+            btnPlay.classList.add("playing");
+            cdAnimate.play();
+        };
+
+        // Lắng nghe khi nhạc dừng chạy
+        audio.onpause = function () {
+            _this.isPlaying = false;
+            btnPlay.classList.remove("playing");
+            cdAnimate.pause();
+        };
+
+        // Khi tiến độ bài hát thay đổi
+        audio.ontimeupdate = function () {
+            const progressPercent = (audio.currentTime / audio.duration) * 100;
+            progressValue.style.width = progressPercent + "%";
+        };
+
+        // Xử lý thời current time và thanh tiến trình
+        audio.ontimeupdate = function () {
+            songCurrentTime.textContent = _this.timeFormat(this.currentTime);
+            const progressPercent = (this.currentTime / this.duration) * 100;
+            progressValue.style.width = progressPercent + "%";
+        };
+
+        // Xử lý khi tua bài hát
+        progressBar.onmousedown = function (e) {
+            //   e.offsetX: là độ dài khi click tua
+            //   this.offsetWidth: là độ dài của thanh bài hát
+            audio.currentTime = (e.offsetX / this.offsetWidth) * audio.duration;
+            _this.isHoldProgressBar = true;
+        };
+
+        // Xử lý vừa kéo vừa giữ khi tua
+        progressBar.onmousemove = function (e) {
+            if (_this.isHoldProgressBar) {
+                audio.currentTime =
+                    (e.offsetX / this.offsetWidth) * audio.duration;
+            }
+        };
+
+        // Xử lý Next songs
+        btnNext.onclick = function () {
+            if (_this.isRandom) {
+                _this.randomSong();
+            } else {
+                _this.nextSong();
+            }
+            audio.play();
+        };
+
+        // Xử lý Previous songs
+        btnPrev.onclick = function () {
+            if (_this.isRandom) {
+                _this.randomSong();
+            } else {
+                _this.prevSong();
+            }
+            audio.play();
+        };
+
+        // Xử lý random songs
+        btnRandom.onclick = function () {
+            _this.isRandom = !_this.isRandom;
+            btnRandom.classList.toggle("active", _this.isRandom);
+        };
+
+        // Xử lý repeat songs
+        btnRepeat.onclick = function () {
+            _this.isRepeat = !_this.isRepeat;
+            btnRepeat.classList.toggle("active", _this.isRepeat);
+        };
+
+        // Xử lý next bài hát khi audio ended
+        audio.onended = function () {
+            if (_this.isRepeat) {
+                audio.play();
+            } else {
+                btnNext.click();
+            }
+        };
+
+        // Xử lý bật / tắt playlist
+        btnList.onclick = function () {
+            playlist.classList.add("openList");
+            setTimeout(() => {
+                _this.activeSong();
+            }, 1000);
+        };
+
+        btnClose.onclick = function () {
+            playlist.classList.remove("openList");
+        };
+
+        // Xử lý khi click songs
+        playlistList.onclick = function (e) {
+            const songNode = e.target.closest(".playlist__item:not(.active)");
+            if (songNode) {
+                _this.currentIndex = Number(songNode.dataset.index);
+                _this.loadCurrentSong();
+                _this.activeSong();
+                audio.play();
+            }
+        };
 
         // Xử lý nút volume
         volumeBtn.onclick = function () {
@@ -1622,161 +2200,8 @@ handleEvents() {
     },
 };
 
-app.start(); // Bật tắt Playlist
-
-// Đảm bảo app chạy sau DOM load (fix GitHub Pages slow load)
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-        if (app.songs.length > 0) {
-            app.loadCurrentSong();
-            app.render(); // Force render playlist
-            app.activeSong(); // Highlight bài đầu
-            console.log('App initialized successfully!');
-        } else {
-            console.error('No songs loaded!');
-        }
-    }, 100);
-});
-
-// ===================== FIX NOW PLAYING 100% – CHẠY MƯỢT TRÊN GITHUB PAGES =====================
-function updateNowPlaying() {
-    const song = app.currentSong;
-    if (!song) return;
-
-    // Tìm mọi phần tử có thể là tên bài, ca sĩ, ảnh trong Now Playing
-    document.querySelectorAll('.now-playing .song__name, .now-playing-info h3, .now-playing-song, [data-now-playing="name"]').forEach(el => {
-        if (el) el.textContent = song.name;
-    });
-
-    document.querySelectorAll('.now-playing .song__singer, .now-playing-info p, .now-playing-singer, [data-now-playing="singer"]').forEach(el => {
-        if (el) el.textContent = song.singer;
-    });
-
-    document.querySelectorAll('.now-playing .cd__img, .now-playing-thumb, .now-playing img, [data-now-playing="thumb"]').forEach(el => {
-        if (el) {
-            el.src = song.image;
-            el.onload = () => el.style.opacity = 1;
-            el.onerror = () => el.src = './assets/img/default.jpg'; // phòng hỏng link
-        }
-    });
-
-    // Progress + thời gian
-    const updateProgress = () => {
-        const progressBars = document.querySelectorAll('.now-playing .progress-bar__value, .now-playing-progress');
-        const currentTimes = document.querySelectorAll('.now-playing .progress-time__current, .now-playing-current');
-        const durations = document.querySelectorAll('.now-playing .progress-time__duration, .now-playing-duration');
-
-        if (audio.duration) {
-            const percent = (audio.currentTime / audio.duration) * 100;
-            progressBars.forEach(bar => bar.style.width = percent + '%');
-            currentTimes.forEach(el => el.textContent = app.timeFormat(audio.currentTime || 0));
-            durations.forEach(el => el.textContent = app.timeFormat(audio.duration || 0));
-        }
-    };
-
-    updateProgress();
-    // Cập nhật realtime khi đang phát
-    audio.removeEventListener('timeupdate', updateProgress);
-    audio.addEventListener('timeupdate', updateProgress);
-}
-
-// GỌI HÀM NÀY MỌI LÚC MỌI NƠI CẦN CẬP NHẬT
-const originalLoad = app.loadCurrentSong;
-app.loadCurrentSong = function () {
-    originalLoad.call(this);
-    setTimeout(updateNowPlaying, 100); // chờ DOM render xong
-};
-
-// Khi đổi bài bằng next/prev/click playlist
-const originalNext = app.nextSong;
-app.nextSong = function () {
-    originalNext.call(this);
-    setTimeout(updateNowPlaying, 100);
-};
-
-const originalPrev = app.prevSong;
-app.prevSong = function () {
-    originalPrev.call(this);
-    setTimeout(updateNowPlaying, 100);
-};
-
-// Khi mở tab Now Playing (dù dùng class gì cũng bắt được)
-document.addEventListener('click', function (e) {
-    const btn = e.target.closest('button, a, div, span');
-    if (btn && (
-        btn.getAttribute('data-target') === 'now-playing' ||
-        btn.classList.contains('now-playing-btn') ||
-        btn.classList.contains('tab-now-playing') ||
-        btn.closest('.now-playing')
-    )) {
-        setTimeout(updateNowPlaying, 300);
-    }
-});
-
-// Cứ mỗi 1 giây kiểm tra xem Now Playing có đang hiện không → update luôn
-setInterval(() => {
-    if (document.querySelector('.now-playing.active, .now-playing.show, #now-playing:target')) {
-        updateNowPlaying();
-    }
-}, 1000);
-
-// Lần đầu load trang
-document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(updateNowPlaying, 500);
-});
-
-console.log("NOW PLAYING ĐÃ ĐƯỢC FIX 100% – CHẠY MƯỢT TRÊN GITHUB PAGES!");
-
-// TÌM KIẾM HOÀN HẢO: KHÔNG PHÂN BIỆT HOA/THƯỜNG + DỒN KẾT QUẢ LÊN TRÊN
-setTimeout(() => {
-    const searchInput = document.getElementById('playlistSearch');
-    const playlistList = document.querySelector('.playlist__list');
-
-    if (!searchInput || !playlistList) return;
-
-    const doSearch = () => {
-        const query = searchInput.value.trim().toLowerCase(); // chuyển query về chữ thường
-        const items = playlistList.querySelectorAll('.playlist__item');
-
-        // Xóa thông báo cũ
-        playlistList.querySelectorAll('.no-result').forEach(el => el.remove());
-
-        let found = false;
-
-        items.forEach(item => {
-            // Lấy nội dung và chuyển hết về chữ thường để so sánh
-            const name = (item.querySelector('.playlist__item-name')?.textContent || '').toLowerCase();
-            const singer = (item.querySelector('.playlist__item-singer')?.textContent || '').toLowerCase();
-            const fullText = name + ' ' + singer;
-
-            if (!query || fullText.includes(query)) {
-                item.classList.remove('hidden');
-                item.style.order = '-1';   // dồn lên trên đầu
-                found = true;
-            } else {
-                item.classList.add('hidden');
-                item.style.order = '999';  // đẩy xuống dưới
-            }
-        });
-
-        // Không tìm thấy
-        if (!found && query) {
-            const msg = document.createElement('div');
-            msg.className = 'no-result';
-            msg.innerHTML = `Không tìm thấy<br>"<strong>${searchInput.value}</strong>"`;
-            playlistList.appendChild(msg);
-        }
-    };
-
-    // Tìm realtime + không phân biệt hoa thường
-    searchInput.addEventListener('input', doSearch);
-
-    // Tự động focus khi mở playlist
-    document.querySelector('.list-icon')?.addEventListener('click', () => {
-        setTimeout(() => searchInput.focus(), 500);
-    });
-
-}, 1000);
+app.start();
+// Bật tắt Playlist
 
 // NÚT CUỘN XUỐNG CUỐI PLAYLIST + ẨN KHI ĐÃ Ở DƯỚI
 setTimeout(() => {
@@ -1839,97 +2264,7 @@ setTimeout(() => {
 
 }, 1000);
 
-
-
-// BUỘC IPHONE HIỆN NÚT NEXT/PREV BÀI + SỬA LỖI NOW PLAYING TRẮNG
-setTimeout(() => {
-    const audio = document.getElementById('audio');
-
-    if (!audio) return;
-
-    // === 1. CẬP NHẬT MEDIA SESSION CHO IPHONE (hiện nút Next/Prev thay vì ±10s)
-    function updateiOSControls() {
-        if ('mediaSession' in navigator) {
-            const song = app.songs[app.currentIndex];
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: song?.name || 'Đang phát',
-                artist: song?.singer || 'Music Player',
-                album: 'My Playlist',
-                artwork: [
-                    { src: song?.image || 'img/default.jpg', sizes: '512x512', type: 'image/jpg' },
-                    { src: song?.image || 'img/default.jpg', sizes: '192x192', type: 'image/jpg' },
-                ]
-            });
-
-            navigator.mediaSession.setActionHandler('previoustrack', () => app.prevSong());
-            navigator.mediaSession.setActionHandler('nexttrack', () => app.nextSong());
-            navigator.mediaSession.setActionHandler('play', () => audio.play());
-            navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-        }
-    }
-
-    // === 2. SỬA LỖI NOW PLAYING BỊ TRẮNG KHI CHUYỂN TAB
-    function updateNowPlayingScreen() {
-        const thumb = document.querySelector('.now-playing-thumb, .cd-thumb');
-        const title = document.querySelector('.now-playing-info h3, .song-name');
-        const singer = document.querySelector('.now-playing-info p, .song-singer');
-
-        const song = app.songs[app.currentIndex];
-        if (!song) return;
-
-        if (thumb) {
-            thumb.src = song.image || 'img/default.jpg';
-            thumb.style.opacity = '1';
-        }
-        if (title) title.textContent = song.name;
-        if (singer) singer.textContent = song.singer;
-    }
-
-    // Gắn lại các hàm gốc để override
-    const origNext = app.nextSong;
-    const origPrev = app.prevSong;
-    const origLoad = app.loadCurrentSong;
-
-    app.nextSong = function() {
-        origNext.call(this);
-        updateiOSControls();
-        updateNowPlayingScreen();
-    };
-
-    app.prevSong = function() {
-        origPrev.call(this);
-        updateiOSControls();
-        updateNowPlayingScreen();
-    };
-
-    // ĐÃ SỬA DÒNG LỖI "load keelCurrentSong" → thành đúng cú pháp
-    app.loadCurrentSong = function() {
-        origLoad.call(this);
-        setTimeout(() => {
-            updateiOSControls();
-            updateNowPlayingScreen();
-        }, 200);
-    };
-
-    // Khi mở tab Now Playing → tự động cập nhật
-    const observer = new MutationObserver(() => {
-        if (document.querySelector('.now-playing.active')) {
-            updateNowPlayingScreen();
-        }
-    });
-    document.querySelectorAll('.now-playing, .tab-item').forEach(el => {
-        observer.observe(el, { attributes: true, attributeFilter: ['class'] });
-    });
-
-    // Lần đầu load
-    updateiOSControls();
-    updateNowPlayingScreen();
-
-    console.log("ĐÃ SỬA HOÀN HẢO: iPhone hiện nút Next/Prev + Now Playing không còn trắng!");
-
-}, 1000);
-
-// ==================== SHUFFLE + REPEAT HOÀN HẢO 100% – ĐÃ SỬA LỖI KHÔNG CHẠY ====================
+// ==================== SHUFFLE + REPEAT ====================
 setTimeout(() => {
     const btnRepeat = $(".btn__repeat");
     const btnShuffle = $(".btn__shuffle");
@@ -1987,5 +2322,323 @@ setTimeout(() => {
 
     // Khởi động UI lần đầu
     updateUI();
-    console.log("Shuffle + Repeat đã hoạt động hoàn hảo!");
 }, 500);
+
+// ==================== SLEEP TIMER ====================
+
+setTimeout(() => {
+
+    const sleepWrapper = document.querySelector('.sleep-wrapper');
+    const regularBtn = document.querySelector('.regular-btn');
+    const solidBtn = document.querySelector('.solid-btn');
+    const sleepMenu = document.querySelector('.sleep-menu');
+    const sleepOptions = document.querySelectorAll('.sleep-option');
+
+    if (
+        !sleepWrapper ||
+        !regularBtn ||
+        !solidBtn ||
+        !sleepMenu
+    ) {
+        console.log('Không tìm thấy sleep timer');
+        return;
+    }
+
+    let sleepTimer = null;
+
+    // MỞ MENU
+    function openMenu(e) {
+        e.stopPropagation();
+        sleepMenu.classList.toggle('show');
+    }
+
+    regularBtn.addEventListener('click', openMenu);
+    solidBtn.addEventListener('click', openMenu);
+
+    // CLICK NGOÀI → ĐÓNG
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.sleep-wrapper')) {
+            sleepMenu.classList.remove('show');
+        }
+    });
+
+    // CHỌN THỜI GIAN
+    sleepOptions.forEach(btn => {
+
+        btn.addEventListener('click', () => {
+            const minutes = Number(btn.dataset.time);
+
+            // Xóa timer cũ
+            clearTimeout(sleepTimer);
+
+            // Xóa selected cũ
+            document.querySelectorAll('.sleep-option')
+                .forEach(item => item.classList.remove('selected'));
+
+            // TẮT HẸN GIỜ
+
+            if (minutes === 0) {
+
+                sleepTimer = null;
+
+                // Đổi về regular
+                sleepWrapper.classList.remove('sleep-active');
+
+                // Ẩn menu
+                sleepMenu.classList.remove('show');
+                console.log('Đã tắt hẹn giờ');
+                return;
+            }
+
+            // Highlight option
+            btn.classList.add('selected');
+
+            // Đổi sang solid
+            sleepWrapper.classList.add('sleep-active');
+
+            // TIMER
+            sleepTimer = setTimeout(() => {
+
+                // Dừng nhạc
+                audio.pause();
+
+                // Reset timer
+                sleepTimer = null;
+
+                // Đổi icon về regular
+                sleepWrapper.classList.remove('sleep-active');
+
+                // Xóa selected
+                document.querySelectorAll('.sleep-option')
+                    .forEach(item => item.classList.remove('selected'));
+
+                // Đóng menu
+                sleepMenu.classList.remove('show');
+                console.log('Sleep timer finished');
+            }, minutes * 60 * 1000);
+
+            // Ẩn menu
+            sleepMenu.classList.remove('show');
+            console.log(`Sleep timer: ${minutes} phút`);
+        });
+    });
+}, 500);
+
+// ==================== MEDIA SESSION + NOW PLAYING FIX ====================
+window.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('audio');
+
+    if (!audio) return;
+
+    // MEDIA SESSION
+    function updateMediaSession() {
+        if (!('mediaSession' in navigator)) return;
+        const song = app.songs[app.currentIndex];
+        if (!song) return;
+
+        // Metadata
+        navigator.mediaSession.metadata = new MediaMetadata({
+            title: song.name || 'Đang phát',
+            artist: song.singer || 'Music Player',
+            album: 'My Playlist',
+
+            artwork: [
+                {
+                    src: song.image || 'img/default.jpg',
+                    sizes: '96x96',
+                    type: 'image/jpeg'
+                },
+                {
+                    src: song.image || 'img/default.jpg',
+                    sizes: '192x192',
+                    type: 'image/jpeg'
+                },
+                {
+                    src: song.image || 'img/default.jpg',
+                    sizes: '512x512',
+                    type: 'image/jpeg'
+                }
+            ]
+        });
+
+        // QUAN TRỌNG CHO ANDROID
+
+        navigator.mediaSession.playbackState =
+            audio.paused ? 'paused' : 'playing';
+
+        // POSITION STATE
+        if (
+            'setPositionState' in navigator.mediaSession &&
+            audio.duration
+        ) {
+            try {
+                navigator.mediaSession.setPositionState({
+                    duration: audio.duration,
+                    playbackRate: audio.playbackRate,
+                    position: audio.currentTime
+                });
+            } catch (e) {}
+        }
+
+        // ACTION HANDLERS
+
+        navigator.mediaSession.setActionHandler('play', async () => {
+            await audio.play();
+        });
+
+        navigator.mediaSession.setActionHandler('pause', () => {
+            audio.pause();
+        });
+
+        navigator.mediaSession.setActionHandler('nexttrack', async () => {
+            if (app.isRandom) {
+                app.randomSong();
+            } else {
+                app.nextSong();
+            }
+            await audio.play();
+            updateMediaSession();
+            updateNowPlayingScreen();
+        });
+
+        navigator.mediaSession.setActionHandler('previoustrack', async () => {
+            if (app.isRandom) {
+                app.randomSong();
+            } else {
+                app.prevSong();
+            }
+            await audio.play();
+            updateMediaSession();
+            updateNowPlayingScreen();
+        });
+
+        // BỎ NÚT ±10s
+        try {
+            navigator.mediaSession.setActionHandler(
+                'seekforward',
+                null
+            );
+            navigator.mediaSession.setActionHandler(
+                'seekbackward',
+                null
+            );
+        } catch (e) {}
+    }
+
+    // NOW PLAYING
+    function updateNowPlayingScreen() {
+        const song = app.songs[app.currentIndex];
+        if (!song) return;
+
+        // Thumb
+        document.querySelectorAll(
+            '.now-playing-thumb, .cd-thumb, .now-playing img'
+        ).forEach(img => {
+            img.src = song.image || 'img/default.jpg';
+            img.style.opacity = '1';
+        });
+
+        // Title
+        document.querySelectorAll(
+            '.now-playing-info h3, .song-name'
+        ).forEach(el => {
+            el.textContent = song.name;
+        });
+
+        // Singer
+        document.querySelectorAll(
+            '.now-playing-info p, .song-singer'
+        ).forEach(el => {
+            el.textContent = song.singer;
+        });
+
+    }
+
+    // UPDATE REALTIME
+    audio.addEventListener('play', () => {
+        updateMediaSession();
+    });
+
+    audio.addEventListener('pause', () => {
+        updateMediaSession();
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+        updateMediaSession();
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (
+            'mediaSession' in navigator &&
+            'setPositionState' in navigator.mediaSession &&
+            audio.duration
+        ) {
+            try {
+
+                navigator.mediaSession.setPositionState({
+                    duration: audio.duration,
+                    playbackRate: audio.playbackRate,
+                    position: audio.currentTime
+                });
+            } catch (e) {}
+        }
+    });
+
+    // OVERRIDE APP FUNCTIONS
+    const originalNextSong = app.nextSong;
+    const originalPrevSong = app.prevSong;
+    const originalLoadSong = app.loadCurrentSong;
+
+    // NEXT
+    app.nextSong = function () {
+        originalNextSong.call(this);
+        setTimeout(() => {
+            updateMediaSession();
+            updateNowPlayingScreen();
+        }, 100);
+    };
+
+    // PREV
+    app.prevSong = function () {
+        originalPrevSong.call(this);
+        setTimeout(() => {
+            updateMediaSession();
+            updateNowPlayingScreen();
+        }, 100);
+
+    };
+
+    // LOAD SONG
+    app.loadCurrentSong = function () {
+        originalLoadSong.call(this);
+        setTimeout(() => {
+            updateMediaSession();
+            updateNowPlayingScreen();
+        }, 200);
+    };
+
+    // OBSERVER FIX
+    const observer = new MutationObserver(() => {
+        if (
+            document.querySelector(
+                '.now-playing.active, .now-playing.show'
+            )
+        ) {
+            updateNowPlayingScreen();
+        }
+    });
+
+    document.querySelectorAll(
+        '.now-playing, .tab-item'
+    ).forEach(el => {
+        observer.observe(el, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    });
+
+    // INIT
+    updateMediaSession();
+    updateNowPlayingScreen();
+});
